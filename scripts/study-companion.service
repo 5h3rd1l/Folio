@@ -1,0 +1,15 @@
+[Unit]
+Description=Folio local study companion
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/Folio
+ExecStart=/bin/bash -lc 'source data/user/settings/classroom-env.sh && export DEEPTUTOR_LOOPBACK_ONLY=1 && exec .venv/bin/deeptutor start --dev --no-browser'
+Restart=on-failure
+RestartSec=30
+UMask=0077
+
+[Install]
+WantedBy=default.target

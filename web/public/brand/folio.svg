@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Folio</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#ffbb65"/>
+      <stop offset="1" stop-color="#f05b39"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#282322" stroke="#57443b" stroke-width="2"/>
+  <path fill="url(#paper)" d="M15 27V19Q15 12 22 12H51Q50 24 38 24H23Q18 24 15 27Z"/>
+  <path fill="#ffb354" d="M15 42V35Q15 28 22 28H43Q42 39 31 39H23Q18 39 15 42Z"/>
+  <path fill="#ffe4aa" d="M15 54V50Q15 43 22 43H29Q28 53 15 54Z"/>
+</svg>

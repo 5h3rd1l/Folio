@@ -1,0 +1,22 @@
+{
+  "name": "deeptutor",
+  "version": "1.0.0",
+  "description": "Agent skills for Folio: the existing deeptutor-cli skill plus guided setup and troubleshooting, and building and evaluating knowledge bases for RAG.",
+  "author": {
+    "name": "HKUDS",
+    "url": "https://deeptutor.info"
+  },
+  "homepage": "https://github.com/5h3rd1l/Folio",
+  "repository": "https://github.com/5h3rd1l/Folio",
+  "license": "Apache-2.0",
+  "keywords": [
+    "deeptutor",
+    "education",
+    "tutoring",
+    "rag",
+    "knowledge-base",
+    "cli",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}

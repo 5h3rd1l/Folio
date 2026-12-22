@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -eu
+unit=study-companion.service
+url=http://127.0.0.1:3782/chat
+notify() {
+  notify-send -a 'Folio' 'Folio' "$1" || printf '%s\n' "$1" >&2
+}
+fail() {
+  notify "$1"
+  exit 1
+}
+case "${1:-open}" in
+  install)
+    root=$(cd "$(dirname "$0")/.." && pwd -P)
+    [[ $root =~ ^[a-zA-Z0-9_./+-]+$ ]] || fail "Use a checkout path without spaces or shell special characters."
+    [[ -x $root/.venv/bin/deeptutor && -r $root/data/user/settings/classroom-env.sh ]] ||
+      fail "Complete the local Classroom setup first."
+    for tool in omarchy-launch-webapp curl notify-send systemctl; do
+      command -v "$tool" >/dev/null || fail "Missing $tool"
+    done
+    mkdir -p "$HOME/.config/systemd/user"
+    target="$HOME/.config/systemd/user/$unit"
+    temp=$(mktemp "$target.XXXXXX")
+    trap 'rm -- "$temp"' EXIT
+    sed "s|^WorkingDirectory=.*|WorkingDirectory=$root|" "$root/scripts/$unit" > "$temp"
+    mv -T -- "$temp" "$target"
+    trap - EXIT
+    systemctl --user daemon-reload
+    app="$HOME/.local/share/applications/study-companion.desktop"
+    mkdir -p "$(dirname "$app")"
+    cat > "$app" <<ENTRY
+[Desktop Entry]
+Type=Application
+Name=Folio
+Comment=Open today's plan, lectures and calendar
+Exec="$root/scripts/study-companion" open
+Icon=$root/web/public/brand/folio.png
+Terminal=false
+Categories=Education;
+Keywords=Study;Classroom;Lectures;Tutor;
+Actions=Stop;
+
+[Desktop Action Stop]
+Name=Stop Folio and sync
+Exec="$root/scripts/study-companion" stop
+ENTRY
+    exit 0 ;;
+  stop)
+    systemctl --user stop "$unit" || fail "Could not stop the study service."
+    notify "Study service stopped. Sync and automatic notes are paused until you reopen."
+    exit 0 ;;
+  open) ;;
+  *) echo "Usage: study-companion [install|open|stop]" >&2; exit 2 ;;
+esac
+
+if ! systemctl --user is-active --quiet "$unit"; then
+  notify "Starting your tutor. Sync and automatic notes stay active after closing the window."
+  systemctl --user start "$unit" || fail "Could not start Folio. Check the user service log."
+fi
+ready() {
+  curl -q --noproxy '*' -fs --max-time 3 -o /dev/null "$1"
+}
+deadline=$((SECONDS + 120))
+while systemctl --user is-active --quiet "$unit"; do
+  if ready http://127.0.0.1:8001/health/ready && ready "$url"; then
+    omarchy-launch-webapp "$url" || fail "Could not open the app. Visit $url."
+    exit 0
+  fi
+  (( SECONDS < deadline )) || break
+  sleep 1
+done
+fail "Folio isn't ready. Check journalctl --user -u $unit and retry."

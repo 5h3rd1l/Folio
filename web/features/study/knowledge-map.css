@@ -1,0 +1,137 @@
+:is(.study, .course-knowledge) .concept-map {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.study, .course-knowledge) .concept-map :is(select, input) {
+  max-width: 100%;
+}
+:is(.study, .course-knowledge) .map-node {
+  padding: 0.7em 1em;
+  border: 1px solid var(--rule);
+  border-radius: 0.65em;
+  margin-top: 0.6em;
+  background: var(--wash);
+  overflow-wrap: anywhere;
+}
+:is(.study, .course-knowledge) .map-node[data-state='Demonstrated'] {
+  border-left: 5px solid #309475;
+}
+:is(.study, .course-knowledge) .map-node[data-state='Developing'] {
+  border-left: 5px solid #c88722;
+}
+:is(.study, .course-knowledge) .map-branch {
+  margin-left: 1em;
+  padding: 0.6em 1em;
+  border-left: 2px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+:is(.study, .course-knowledge) .lecture-graph {
+  overflow: auto;
+  max-height: 24rem;
+  background: radial-gradient(var(--rule) 1px, transparent 1px) 0 0/18px 18px;
+  border-radius: 1rem;
+  border: 1px solid var(--rule);
+}
+:is(.study, .course-knowledge) .lecture-graph :is(a, button) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 2%;
+  width: 30%;
+  background: var(--paper);
+  padding: 0.4em 0.7em;
+  border: 1px solid var(--rule);
+  border-radius: 0.65em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(.study, .course-knowledge) .lecture-graph button {
+  left: 50%;
+  width: 39%;
+  display: block;
+}
+:is(.study, .course-knowledge) .lecture-graph button[aria-pressed='true'] {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+:is(.study, .course-knowledge) .lecture-graph button[data-state='Developing'] {
+  border-left: 5px solid #c88722;
+}
+:is(.study, .course-knowledge) .lecture-graph button:is([data-state='Retained'], [data-state='Demonstrated']) {
+  border-left: 5px solid #309475;
+}
+
+.course-knowledge {
+  --paper: var(--background);
+  --wash: var(--muted);
+  --rule: var(--border);
+  --leaf: var(--primary);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+.course-knowledge .concept-map {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.course-knowledge .concept-map > :not(input, select, label) {
+  grid-column: 1 / -1;
+}
+.course-knowledge .concept-map > :is(input, select) {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+}
+.course-knowledge label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+.course-knowledge input[type='range'] {
+  accent-color: var(--primary);
+  width: 5rem;
+}
+.course-knowledge .lecture-graph {
+  max-height: 34rem;
+}
+.course-knowledge .lecture-graph a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-weight: 500;
+}
+.course-knowledge .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.course-knowledge button {
+  cursor: pointer;
+}
+.course-knowledge .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+}
+.course-knowledge :is(button, a):hover {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .course-knowledge .concept-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
